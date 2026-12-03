@@ -27,15 +27,15 @@ Customers = {
     13: Customer(name="Meneer Debug", address="NullPointer Avenue 0"),
 }
 
-@router.get("/customers/{customer_id}")
+@router.get("/{customer_id}")
 def get_customer(customer_id: int):
     return customers.get(customer_id)
 
-@router.post("/customers/{customer_id}")
+@router.post("/{customer_id}")
 def create_customer(customer_id: int, customer: Customer):
     customers[customer_id] = customer
     return {"message": "Customer added", "customer": customer}
 
-@router.get("/customers")
+@router.get("")
 def get_customers():
     return customers

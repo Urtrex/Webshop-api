@@ -36,7 +36,7 @@ invoices = {
 }
 
 
-@router.get("/")
+@router.get("")
 def get_invoices():
     return invoices
 

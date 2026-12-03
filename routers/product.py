@@ -22,20 +22,20 @@ Products = {
     9: Product(product_name="External SSD", price=129.99),
     10: Product(product_name="Office Chair", price=299.99),
 }
-@router.get("/products")
+@router.get("")
 def get_products():
     return Products
 
-@router.post("/products/{product_id}")
+@router.post("/{product_id}")
 def create_product(product_id: int, product: Product):
     products[product_id] = product
     return {"message": "Product added", "product": product}
 
-@router.get("/products/{product_id}")
+@router.get("/{product_id}")
 def get_product(product_id: int):
     return products.get(product_id)
 
-@router.delete("/products/{product_id}")
+@router.delete("/{product_id}")
 def delete_product(product_id: int):
     if product_id in products:
         deleted_product = products.pop(product_id)

@@ -18,15 +18,11 @@ orders = {
     3: Order(customer="Keyboard", product="brood"),
 }
 
-@router.get("/orders")
+@router.get("")
 def get_orders():
     return orders
 
-@router.get("/orders/{order_id}")
+@router.get("{order_id}")
 def get_order(order_id: int):
     return orders.get(order_id, "Order not found")
 
-@router.post("/orders")
-def create_order(order_id, order: Order):
-    orders[order_id] = order
-    return 201

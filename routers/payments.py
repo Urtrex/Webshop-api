@@ -36,7 +36,7 @@ payments = {
 }
 
 
-@router.get("/")
+@router.get("")
 def get_payments():
     return payments
 
