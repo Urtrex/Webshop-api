@@ -22,3 +22,19 @@ Products = {
 @app.get("/products")
 def get_products():
     return Products
+
+@app.post("/products/{product_id}")
+def create_product(product_id: int, product: Product):
+    products[product_id] = product
+    return {"message": "Product added", "product": product}
+
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    return products.get(product_id)
+
+@app.delete("/products/{product_id}")
+def delete_product(product_id: int):
+    if product_id in products:
+        deleted_product = products.pop(product_id)
+        return {"message": "Product deleted", "product": deleted_product}
+    return {"message": "Product not found"}
