@@ -19,6 +19,6 @@ Products = {
     9: Product(product_name="External SSD", price=129.99),
     10: Product(product_name="Office Chair", price=299.99),
 }
-@app.get("products")
+@app.get("/products")
 def get_products():
     return Products

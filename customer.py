@@ -23,6 +23,6 @@ Customers = {
     13: Customer(name="Meneer Debug", address="NullPointer Avenue 0"),
 }
 
-@app.get("customers")
+@app.get("/customers")
 def get_customers():
     return Customers
