@@ -1,6 +1,10 @@
-from fastapi import FastAPI
 from pydantic import BaseModel
-app = FastAPI()
+from fastapi import APIRouter
+
+router = APIRouter(
+    prefix="/customer",
+    tags=["Customer"]
+)
 
 class Customer(BaseModel):
     name: str
@@ -23,15 +27,15 @@ Customers = {
     13: Customer(name="Meneer Debug", address="NullPointer Avenue 0"),
 }
 
-@app.get("/customers/{customer_id}")
+@router.get("/customers/{customer_id}")
 def get_customer(customer_id: int):
     return customers.get(customer_id)
 
-@app.post("/customers/{customer_id}")
+@router.post("/customers/{customer_id}")
 def create_customer(customer_id: int, customer: Customer):
     customers[customer_id] = customer
     return {"message": "Customer added", "customer": customer}
 
-@app.get("/customers")
+@router.get("/customers")
 def get_customers():
     return customers

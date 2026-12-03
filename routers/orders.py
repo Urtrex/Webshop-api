@@ -1,7 +1,10 @@
-from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi import APIRouter
 
-app = FastAPI()
+router = APIRouter(
+    prefix="/orders",
+    tags=["Order"]
+)
 
 
 class Order(BaseModel):
@@ -15,15 +18,15 @@ orders = {
     3: Order(customer="Keyboard", product="brood"),
 }
 
-@app.get("/orders")
+@router.get("/orders")
 def get_orders():
     return orders
 
-@app.get("/orders/{order_id}")
+@router.get("/orders/{order_id}")
 def get_order(order_id: int):
     return orders.get(order_id, "Order not found")
 
-@app.post("/orders")
+@router.post("/orders")
 def create_order(order_id, order: Order):
     orders[order_id] = order
     return 201
