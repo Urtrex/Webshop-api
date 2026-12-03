@@ -1,3 +1,4 @@
+from routers.orders import orders
 from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException
 
@@ -62,6 +63,12 @@ def create_payment(payment_id: int, payment: Payment):
             detail="Payment ID already exists"
         )
 
+    if payment.order_id not in orders:
+        raise HTTPException(
+            status_code=404,
+            detail="Order ID does not exist"
+        )
+
     if payment.amount <= 0:
         raise HTTPException(
             status_code=400,
@@ -71,7 +78,9 @@ def create_payment(payment_id: int, payment: Payment):
     payments[payment_id] = payment
 
     return {
-        "message": "Payment added",
+        "message": "Payment created",
+        "payment_id": payment_id,
+        "order": orders[payment.order_id],
         "payment": payment
     }
 

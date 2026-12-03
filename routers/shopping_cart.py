@@ -1,3 +1,5 @@
+from routers.customer import customers
+from routers.product import products
 from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException
 
@@ -46,17 +48,26 @@ def create_cart_item(cart_item_id: int, cart_item: CartItem):
             detail="Cart item ID already exists"
         )
 
-    if cart_item.quantity < 1:
+    if cart_item.customer_id not in customers:
         raise HTTPException(
-            status_code=400,
-            detail="Quantity must be at least 1"
+            status_code=404,
+            detail="Customer ID does not exist"
+        )
+
+    if cart_item.product_id not in products:
+        raise HTTPException(
+            status_code=404,
+            detail="Product ID does not exist"
         )
 
     shopping_cart[cart_item_id] = cart_item
 
     return {
         "message": "Product added to shopping cart",
-        "cart_item": cart_item
+        "cart_item_id": cart_item_id,
+        "customer": customers[cart_item.customer_id],
+        "product": products[cart_item.product_id],
+        "quantity": cart_item.quantity
     }
 
 

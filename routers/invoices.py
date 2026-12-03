@@ -1,3 +1,5 @@
+from routers.orders import orders
+from routers.customer import customers
 from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException
 
@@ -62,6 +64,26 @@ def create_invoice(invoice_id: int, invoice: Invoice):
             detail="Invoice ID already exists"
         )
 
+    if invoice.order_id not in orders:
+        raise HTTPException(
+            status_code=404,
+            detail="Order ID does not exist"
+        )
+
+    if invoice.customer_id not in customers:
+        raise HTTPException(
+            status_code=404,
+            detail="Customer ID does not exist"
+        )
+
+    order = orders[invoice.order_id]
+
+    if invoice.customer_id != order.customer_id:
+        raise HTTPException(
+            status_code=400,
+            detail="Invoice customer does not match order customer"
+        )
+
     if invoice.amount <= 0:
         raise HTTPException(
             status_code=400,
@@ -71,7 +93,10 @@ def create_invoice(invoice_id: int, invoice: Invoice):
     invoices[invoice_id] = invoice
 
     return {
-        "message": "Invoice added",
+        "message": "Invoice created",
+        "invoice_id": invoice_id,
+        "customer": customers[invoice.customer_id],
+        "order": order,
         "invoice": invoice
     }
 
