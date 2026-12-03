@@ -13,9 +13,9 @@ class Product(BaseModel):
 
 
 products = {
-    1: Product(product_name="Laptop", price=999.99),
-    2: Product(product_name="Monitor", price=249.95),
-    3: Product(product_name="Keyboard", price=79.99),
+    1: product(product_name="Laptop", price=999.99),
+    2: product(product_name="Monitor", price=249.95),
+    3: product(product_name="Keyboard", price=79.99),
 }
 
 
